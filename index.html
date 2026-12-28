@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Battaglia"><meta name="theme-color" content="#fbfaf3">
+<title>Battaglia navale</title>
+<link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--foglio:#fbfaf3;--riga:#c9dcec;--penna:#1f3f9e;--ink:#1b2447;--dim:#566083;--matita:#cf2f26;--evid:#ffe352;--bianco:#fff;--tit:"Gochi Hand","Chalkboard SE","Comic Sans MS",cursive;--sto:13px 9px 14px 8px/9px 14px 8px 13px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* il foglio a quadretti */
+body{margin:0;color:var(--ink);font:17px/1.45 Figtree,system-ui,sans-serif;min-height:100dvh;background:linear-gradient(var(--riga) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--riga) 1px,transparent 1px) 0 0/22px 22px,var(--foglio)}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;color:var(--penna)}
+h2{font-size:27px}p{margin:0}ul{list-style:none;margin:0;padding:0}
+button,input,select{font:inherit;font-size:17px}
+button{background:var(--penna);color:#fff;border:2px solid var(--penna);border-radius:var(--sto);padding:10px 18px;min-height:48px;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button.g{background:var(--bianco);color:var(--penna)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--matita);outline-offset:2px}
+input[type=text],select{background:var(--bianco);color:var(--ink);border:2px solid var(--penna);border-radius:var(--sto);padding:10px 14px;min-height:48px;width:100%}
+label.r{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:48px}label.r select{width:auto;padding-block:6px}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--penna);flex:none}
+.dim{color:var(--dim)}.col{display:grid;gap:16px;align-content:start}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.big{font:28px/1 var(--tit);min-height:58px}
+#net{background:var(--matita);color:#fff;padding:10px 16px;text-align:center;font-weight:600}
+.foglio{background:var(--bianco);border:2px solid var(--penna);border-radius:var(--sto);padding:16px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;color:var(--penna)}
+.reg{display:grid;gap:10px;font-size:16px}
+/* il mare */
+.mare{display:block;width:100%;height:100%;font-family:var(--tit)}
+.mare .f{fill:#fff}.mare .q{stroke:#9fc0dc;stroke-width:.035;fill:none}.mare .b{stroke:var(--penna);stroke-width:.08;fill:none}
+.mare text{fill:var(--penna);text-anchor:middle;font-size:.66px}
+.mare .n{fill:#c4d3f3;stroke:var(--penna);stroke-width:.08;stroke-linejoin:round}.mare .n.no{fill:#f6c6c1;stroke:var(--matita)}.mare .n+g{fill:var(--penna)}
+.mare .o{fill:var(--penna)}.mare .x{stroke:var(--matita);stroke-width:.17;stroke-linecap:round;fill:none}
+.mare .a{fill:#f5b5af}.mare .s{fill:#ccd2e2}.mare .mi{fill:var(--evid);stroke:var(--ink);stroke-width:.05}.mare .mi+path{stroke:var(--ink);stroke-width:.08;fill:none}
+.mare .nu{fill:none;stroke:var(--matita);stroke-width:.09}.mare .neb{fill:#dfe4ea}
+.mare .t{fill:transparent;cursor:crosshair;outline-offset:-2px}
+.botto{animation:botto .5s ease-out;transform-box:fill-box;transform-origin:center}@keyframes botto{from{transform:scale(2.6);opacity:0}}
+/* inizio, sala */
+.home{max-width:460px;margin:0 auto;padding:30px 18px;display:grid;gap:20px}.home h1{font-size:clamp(52px,16vw,82px);line-height:.85}.home>button,.home>.big{width:100%}.home .disegno{background:var(--bianco);border:2px solid var(--penna);border-radius:var(--sto);padding:6px}
+form.cod{display:flex;gap:10px}form.cod input{text-transform:uppercase;letter-spacing:.08em}form.cod button{flex:none}
+.sala{max-width:1080px;margin:0 auto;padding:22px 18px 120px;display:grid;gap:26px}.sala h1{font-size:clamp(34px,4.4vw,56px)}
+@media(min-width:760px){.sala{grid-template-columns:auto minmax(0,1fr);column-gap:44px}.sala>h1{grid-column:1/-1}}
+.qr{background:#fff;padding:14px;border:2px solid var(--penna);width:min(78vw,340px,46vh);min-width:220px;word-break:break-all}.qr img,.qr canvas{width:100%!important;height:auto!important}
+.codice{font:44px/1 var(--tit);letter-spacing:.08em;color:var(--matita)}
+.gioc{display:flex;flex-wrap:wrap;gap:8px}.gioc li{background:var(--bianco);border:2px solid var(--penna);border-radius:var(--sto);padding:0 0 0 14px;display:flex;align-items:center;font-weight:600}.gioc button{background:none;border:0;color:var(--dim);padding:0;min-width:44px;font-size:20px}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:8px}.due button{background:var(--bianco);color:var(--penna)}.due [aria-pressed=true]{background:var(--evid);color:var(--ink)}
+.barra{position:fixed;inset:auto 0 0;z-index:5;background:var(--foglio);border-top:2px solid var(--penna);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}.barra .big{flex:1;max-width:530px}
+/* tabellone */
+.tav{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(6px,1.4vh,14px);padding:clamp(8px,1.6vh,18px) clamp(10px,1.4vw,24px)}
+.mari{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(6px,1.4vh,16px) clamp(10px,1.6vw,28px);min-height:0}
+.mari li{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:4px;min-height:0;justify-items:center}
+.mari h2{font-size:clamp(20px,4vh,40px);display:flex;gap:10px;align-items:baseline;max-width:100%;white-space:nowrap}.mari h2 span{overflow:hidden;text-overflow:ellipsis}.mari h2 small{font:600 clamp(13px,2vh,19px) Figtree,system-ui,sans-serif;color:var(--dim)}.mari h2 small.ok{color:#11713a}
+.mari.fila li{grid-template-rows:auto auto auto;align-content:center}.mari.fila .mare{height:auto;max-height:62vh}
+.mari .giu h2{color:var(--matita)}.mari .giu h2 span{text-decoration:line-through}
+.navi{display:flex;gap:clamp(5px,.8vw,12px);flex-wrap:wrap;justify-content:center}.navi i{height:clamp(7px,1.4vh,13px);width:calc(var(--n)*clamp(7px,1.4vh,13px));background:#c4d3f3;border:1.5px solid var(--penna);border-radius:2px 7px 7px 2px}.navi i.k{background:var(--matita);border-color:var(--matita);opacity:.35}
+.pie{display:flex;gap:16px;align-items:center;background:var(--foglio);border-top:3px solid var(--matita);padding-top:clamp(6px,1.2vh,12px)}
+#cro{flex:1;font:clamp(22px,4.6vh,46px)/1.05 var(--tit);color:var(--ink);min-height:2.1em;display:flex;align-items:center}.pie .row{flex-wrap:nowrap}
+@media(orientation:portrait){.tav{height:auto;min-height:100dvh;padding-bottom:calc(84px + env(safe-area-inset-bottom));align-content:start;grid-template-rows:auto auto}.mari{grid-template-columns:repeat(min(2,var(--k)),minmax(0,1fr));grid-auto-rows:auto}.mari li{grid-template-rows:auto auto auto;align-content:start}
+ .pie{flex-direction:column;align-items:stretch}#cro{font-size:28px}.pie .row{position:fixed;inset:auto 0 0;background:var(--foglio);border-top:2px solid var(--penna);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}.pie .row button:not([data-a=menu]){flex:1}.pie .row{justify-content:flex-end}}
+/* telefono */
+.pg{max-width:540px;margin:0 auto;padding:0 14px calc(110px + env(safe-area-inset-bottom))}
+.testa{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 0}.testa b{font:27px/1 var(--tit);color:var(--penna)}
+.boll{font:25px/1.1 var(--tit);color:var(--matita)}
+.nemici{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px}.nemici button{flex:none;background:var(--bianco);color:var(--penna);padding:6px 14px}.nemici [aria-pressed=true]{background:var(--penna);color:#fff}.nemici small{margin-left:7px;background:var(--evid);color:var(--ink);border-radius:9px;padding:1px 7px;font-size:15px}
+.tela{position:relative;background:#fff;aspect-ratio:1;width:min(100%,64dvh);margin:0 auto;user-select:none;-webkit-user-select:none}
+.tela.mio{width:min(76%,42dvh);margin:0}#schiera{touch-action:none;cursor:grab}
+.cacca{position:absolute;translate:-50% -50%;background:none;border:0;padding:0;min-height:0;width:25%;aspect-ratio:1;font-size:min(21vw,110px);line-height:1;display:grid;place-items:center}
+.lista{display:grid;gap:6px}.lista li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid var(--riga);padding-bottom:6px}.lista b.si{color:var(--matita)}
+.effetto{background:var(--evid);padding:10px 14px;border-radius:var(--sto);font-weight:600}
+#msg{position:fixed;left:50%;translate:-50% 0;bottom:calc(92px + env(safe-area-inset-bottom));z-index:30;background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;width:max-content;max-width:92vw;text-align:center}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(27,36,71,.72);display:grid;padding:14px;overflow:auto}
+.ov>div{margin:auto;background:var(--foglio);border:3px solid var(--penna);border-radius:var(--sto);padding:clamp(18px,3.5vh,38px);width:min(760px,100%);display:grid;gap:clamp(12px,2.2vh,22px);justify-items:center;text-align:center}
+.ov h2{font-size:clamp(38px,min(9vh,10vw),80px);color:var(--matita)}.ov h3{font-size:clamp(24px,4.4vh,38px)}.ov p{font-size:clamp(17px,2.6vh,22px);max-width:42ch}.ov label.r{width:100%}.ov .row{justify-content:center}.ov .emo{font-size:76px;line-height:1}
+.classe{width:100%;display:grid;gap:8px 28px;text-align:left}.classe li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1.5px solid var(--riga);padding-bottom:6px}.classe small{display:block;font-size:15px;color:var(--dim)}.classe .n,.voto{font:34px/1 var(--tit);color:var(--matita)}@media(min-width:700px){.classe.tanti{grid-template-columns:1fr 1fr}}
+.pagella{display:grid;gap:14px}.pagella h2{color:var(--matita);font-size:36px}.pagella li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1.5px solid var(--riga);padding-bottom:8px;margin-bottom:8px}.pagella small{display:block;font-size:16px;line-height:1.35}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="net" role="status" hidden></div>
+<main id="app"></main>
+<div id="msg" role="status" hidden></div>
+<div id="ov"></div>
+<!-- qrcodejs 1.0.0, davidshimjs, licenza MIT -->
+<script>var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();</script>
+<script>
+"use strict";
+/* ============ NAVI, SORPRESE, BATTUTE ============ */
+const FL=[[5,"la portaerei"],[4,"il traghetto"],[3,"il sottomarino"],[3,"il peschereccio"],[2,"il pedalò"]],MAXG=8;
+/* sorprese della dispettosa: stanno nell'acqua e colpiscono chi ci spara sopra. [figura, nome, regola, cosa dice il tabellone (da: chi ha sparato, t: di chi è il mare, ok: ha avuto effetto)] */
+const SOR=[
+["💣","La mina","Rimbalza: il colpo torna indietro e cade a caso nel mare di chi ha sparato.",(d,t,ok)=>ok?`Una mina! Il colpo torna indietro nel mare di ${d}!`:`Una mina! Ma ${d} non ha più niente da perdere.`],
+["🍾","Il messaggio in bottiglia","Chi la trova legge sul telefono dove si nasconde una nave.",(d,t,ok)=>ok?`${d} pesca un messaggio in bottiglia e adesso sa qualcosa.`:`${d} pesca una bottiglia vuota.`],
+["🐙","Il polpo","Si attacca ai cannoni: al prossimo turno chi l'ha svegliato ha un colpo solo.",d=>`Il polpo si attacca ai cannoni di ${d}: al prossimo turno un colpo solo.`],
+["🧜","La sirena","Incanta: al prossimo turno tutti i tuoi colpi finiscono una casella più in là.",d=>`La sirena incanta ${d}: al prossimo turno sparerà storto.`],
+["🐋","La balena","Sposta una nave ancora intera del padrone di quel mare, e nessuno sa dove.",(d,t,ok)=>ok?`La balena ha spostato una nave di ${t}. Dove? Chi lo sa!`:`La balena passa nel mare di ${t}, saluta e se ne va.`],
+["💩","I gabbiani","Al prossimo turno il telefono di chi li ha disturbati è pieno di cacca, da togliere col dito.",d=>`I gabbiani si vendicano sul telefono di ${d}. Buona pulizia!`],
+["🛢️","Il barile di polvere","Due colpi in più al prossimo turno.",d=>`${d} trova un barile di polvere: due colpi in più!`],
+["🌫️","La nebbia","Per un turno il mare colpito sparisce da tutti gli schermi. Chi si ricorda dove aveva sparato?",(d,t)=>`Cala la nebbia sul mare di ${t}. Chi si ricorda dove avevate sparato?`]];
+const PESCI=["Tutta acqua! I pesci ringraziano.","Neanche una nave. Però che bella fontana!","Niente di niente. Qualcuno ha gli occhiali?","Solo acqua: complimenti, avete lavato il mare."],
+ PUNGE=["Sulla nave si balla!","Qualcuno cerca i secchi.","Il cuoco non l'ha presa bene.","Lì sotto si comincia a imbarcare acqua."],
+ GIU=["Glu glu glu.","I pesci hanno una casa nuova.","La paghi l'assicurazione?","Salvate almeno il caffè!","E pensare che era appena stata verniciata."];
+
+/* ============ ATTREZZI ============ */
+const $=q=>document.querySelector(q),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const store={get(k){try{return JSON.parse(localStorage.getItem("battaglia-"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("battaglia-"+k,JSON.stringify(v))}catch(e){}}};
+const rnd=n=>{const a=new Uint32Array(1),lim=Math.floor(2**32/n)*n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n};
+const caso=l=>l[rnd(l.length)],mescola=a=>{for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const AL="ABCDEFGHJKMNPQRSTUVWXYZ23456789",sigla=n=>Array.from({length:n},()=>AL[rnd(AL.length)]).join("");
+const elenco=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1],Mai=s=>s[0].toUpperCase()+s.slice(1),colpi=n=>n===1?"1 colpo":n+" colpi";
+
+/* ============ FLOTTE ============ una nave è [casella della testa, 0 orizzontale o 1 verticale]; le navi non si toccano, nemmeno in diagonale */
+const tipi=l=>FL.slice(l===10?0:1);
+function celle([c,d],n,l){const x=c%l,y=c/l|0;return c<0||(d?y:x)+n>l?null:Array.from({length:n},(_,i)=>c+i*(d?l:1))}
+function intorno(cs,l){const o=new Set;cs.forEach(c=>{const x=c%l,y=c/l|0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(x+a>=0&&x+a<l&&y+b>=0&&y+b<l)o.add((y+b)*l+x+a)});return o}
+const entra1=(nv,i,l)=>{const T=tipi(l),me=celle(nv[i],T[i][0],l);if(!me)return false;const z=intorno(me,l);return nv.every((v,j)=>{if(j===i||!v)return true;const o=celle(v,T[j][0],l);return o&&!o.some(c=>z.has(c))})};
+const valida=(nv,l)=>Array.isArray(nv)&&nv.length===tipi(l).length&&nv.every(v=>Array.isArray(v)&&Number.isInteger(v[0])&&v[0]>=0&&v[0]<l*l&&(v[1]===0||v[1]===1))&&nv.every((_,i)=>entra1(nv,i,l));
+function flottaCaso(l){for(;;){const nv=[];for(let i=0;i<tipi(l).length;i++){for(let k=0;k<60;k++){nv[i]=[rnd(l*l),rnd(2)];if(entra1(nv,i,l))break}if(!entra1(nv,i,l))break}if(valida(nv,l))return nv}}
+const nome=(c,l=S.l)=>AL0[c%l]+((c/l|0)+1),AL0="ABCDEFGHIJ";
+
+/* ============ RETE ============ (tre servizi uguali, si manda a tutti e si ascoltano tutti) */
+const SRV=["https://ntfy.envs.net/","https://ntfy.adminforge.de/","https://ntfy.sh/"];
+const manda=(topic,body,vecchio)=>Promise.any(SRV.map(async h=>{for(const t of [0,1500,4000]){if(t)await new Promise(r=>setTimeout(r,t));if(vecchio&&vecchio())return;
+ try{if((await fetch(h+topic,{method:"POST",body})).ok)return}catch(x){}}throw Error("rete")}));
+function canale(topic,riceve){
+ const leggi=x=>{let o;try{const j=JSON.parse(x);if(j.event&&j.event!=="message")return;o=JSON.parse(j.message)}catch(e){return}if(o&&typeof o==="object")riceve(o)};
+ const apri=h=>{const e=new EventSource(h+topic+"/sse?since=all");e.sent=Date.now();const vivo=()=>e.sent=Date.now();
+  e.onmessage=m=>{vivo();leggi(m.data)};e.onopen=vivo;e.addEventListener("keepalive",vivo);return e};
+ let L=SRV.map(apri),ok=0;const su=e=>e.readyState===1&&Date.now()-e.sent<130000;
+ return{rifai(tutti){L=L.map((e,i)=>{if(!tutti&&e.readyState!==2&&(e.readyState!==1||su(e)))return e;e.close();return apri(SRV[i])})},
+  aperto:()=>L.some(su),vivo:()=>L.some(su)||Date.now()-ok<25000,
+  sonda(){SRV.forEach(h=>fetch(h+topic+"/json?poll=1&since=all").then(r=>r.ok?r.text():Promise.reject()).then(t=>{ok=Date.now();t.split("\n").forEach(x=>x&&leggi(x))}).catch(()=>{}))}}}
+const tStato=c=>"battaglia-"+c+"-tavolo",tVoci=c=>"battaglia-"+c+"-voci";
+let ch=null,natoCh=0;
+const collega=(t,f)=>{ch=canale(t,f);natoCh=Date.now()};
+setInterval(()=>{if(!ch||document.hidden)return;ch.rifai(false);if(!ch.aperto())ch.sonda();rete()},8000);
+
+
+/* ============ STATO ============
+   S va a tutti: code, ts, g (numero della partita), f (fase: sala, piazza, gioco, fine), p {id:[nome, ora]}, w (chi aspetta la prossima), sp (dispettosa), col (colpi a testa),
+   l (lato del mare: 10 in due, 8 in più), r (turno), b (un mare per giocatore: . ignoto, o acqua, x colpita, # affondata, s nave svelata alla fine), a (navi affondate, una cifra per nave),
+   d (turno in cui è affondato, 0 se è a galla), c (colpi dell'ultimo turno: [da, a chi, casella, esito, nave, sorpresa, effetto]; esito 0 acqua, 1 colpito, 2 affondato, 3 già sparato),
+   z (effetti per questo turno: p polpo, d sirena, c gabbiani, u barile), nb (mari nella nebbia), s (bottiglie {chi:[di chi, casella]}), mo (navi spostate dal tabellone {chi:{nave:posizione}}),
+   m (chi manca, se è uno solo), v (vincitori), k (pagella: spari, a segno, affondate, sorprese, colpi presi)
+   H resta solo sul tabellone: nv (flotte), so (sorprese nascoste {casella:tipo}), t (colpi arrivati in questo turno) */
+let S=null,H=null,MODE="",TAB=0,IO=null,invioKo=false,opz={voce:true},RIT=1;
+const ids=()=>Object.keys(S.p),nI=x=>S.p[ids()[x]][0],mio=()=>IO?ids().indexOf(IO.i):-1,tutti=()=>ids().map((_,x)=>x);
+const inG=()=>S.f!=="sala",vivi=()=>tutti().filter(x=>!S.d[x]),nemici=x=>vivi().filter(t=>t!==x);
+const ef=x=>(S.z||{})[x]||{},ignote=t=>[...S.b[t]].map((q,c)=>q==="."?c:-1).filter(c=>c>=0);
+const quanti=x=>Math.min((S.d[x]||ef(x).p?1:S.col)+(ef(x).u?2:0),nemici(x).reduce((a,t)=>a+ignote(t).length,0));
+const segna=(t,c,q)=>{S.b[t]=S.b[t].slice(0,c)+q+S.b[t].slice(c+1)};
+
+/* ---- tabellone ---- */
+let pubT=null,pubN=0,film=null;
+const tieni=()=>store.set("tavolo",{S,H,opz});
+function salva(){S.ts=Math.max(Date.now(),S.ts+1);tieni();
+ clearTimeout(pubT);const n=++pubN;pubT=setTimeout(()=>{const x={...S,w:Object.keys(S.w)};
+  manda(tStato(S.code),JSON.stringify(x),()=>n!==pubN).then(()=>{invioKo=false;rete()},()=>{if(n===pubN){invioKo=true;rete()}})},inG()?60:500)}
+const mancano=()=>S.f==="piazza"?tutti().filter(x=>!H.nv[x]):S.f==="gioco"?tutti().filter(x=>!H.t[x]):[];
+function ricevi(o){
+ const i=o.i;if(typeof i!=="string"||!/^[A-Z0-9]{6}$/.test(i))return;
+ if(o.k==="j"){const t=+o.t,n=String(o.n||"").trim().slice(0,14);if(!n||!Number.isSafeInteger(t)||t<=(S.rm[i]||0))return;
+  const v=S.p[i]||S.w[i];if(v&&t<=v[1])return;if(!v&&ids().length+Object.keys(S.w).length>=MAXG)return;
+  if(inG()){if(S.p[i])return;S.w[i]=[n,t]}else S.p[i]=[n,t];
+  if(!film)salva();return disegna()}
+ if(o.g!==S.g||!S.p[i])return;const x=ids().indexOf(i);
+ if(o.k==="f"&&S.f==="piazza"&&!H.nv[x]&&valida(o.v,S.l)){H.nv[x]=o.v;avanti()}
+ if(o.k==="c"&&S.f==="gioco"&&o.r===S.r&&!H.t[x]&&buoni(x,o.v)){H.t[x]=o.v;suono("tic");avanti()}}
+const buoni=(x,v)=>Array.isArray(v)&&v.length===quanti(x)&&new Set(v.map(String)).size===v.length&&v.every(q=>Array.isArray(q)&&nemici(x).includes(q[0])&&Number.isInteger(q[1])&&q[1]>=0&&q[1]<S.l*S.l);
+/* quando ci sono tutti si va avanti da soli; quando manca uno solo, il suo telefono lo avvisa */
+function avanti(){if(film)return;const m=mancano();
+ if(!m.length)return S.f==="piazza"?via():fuoco();
+ if(m.length===1&&ids().length>2&&S.m!==m[0]){S.m=m[0];salva()}else tieni();disegna()}
+function comincia(){const N=ids().length,l=N===2?10:8;Object.assign(S,{f:"piazza",l,r:0,b:tutti().map(()=>".".repeat(l*l)),a:tutti().map(()=>"0".repeat(tipi(l).length)),d:tutti().map(()=>0),c:[],z:{},nb:[],s:{},mo:{},m:-1,v:[],k:tutti().map(()=>[0,0,0,0,0])});
+ H={nv:{},so:{},t:{}};TAB=mio()>=0?1:0;cronaca="Schierate le navi sul telefono: in mare aperto non si toccano mai.";salva();disegna();di("Ammiragli, schierate le navi!")}
+function via(){const n=S.l===10?8:6;tutti().forEach(x=>{const nav=new Set(H.nv[x].flatMap((v,i)=>celle(v,tipi(S.l)[i][0],S.l))),mare=mescola([...S.b[x]].map((_,c)=>c).filter(c=>!nav.has(c)));
+  H.so[x]=S.sp?Object.fromEntries(mescola(SOR.map((_,k)=>k)).slice(0,n).map((k,j)=>[mare[j],k])):{}});
+ S.f="gioco";S.r=1;S.m=-1;cronaca="Tutti in mare! Scegliete dove sparare.";salva();disegna();di("Tutti in mare! Prendete la mira.")}
+function nonAspettare(){mancano().forEach(x=>{if(S.f==="piazza"){H.nv[x]=flottaCaso(S.l);S.mo[x]={...H.nv[x]}}
+  else H.t[x]=mescola(nemici(x).flatMap(t=>ignote(t).map(c=>[t,c]))).slice(0,quanti(x))});avanti()}
+
+/* un colpo: aggiorna il mare, gli effetti e la lista S.c */
+function colpo(da,t,c,Z,rimb){const T=tipi(S.l),K=S.k[da],q=[da,t,c,0,-1,-1,0];S.c.push(q);
+ if(da!==t)K[0]++;
+ if(S.b[t][c]!=="."){q[3]=3;return}
+ const i=H.nv[t].findIndex((v,i)=>celle(v,T[i][0],S.l).includes(c));
+ if(i>=0){segna(t,c,"x");S.k[t][4]++;if(da!==t)K[1]++;q[3]=1;q[4]=i;const cs=celle(H.nv[t][i],T[i][0],S.l);
+  if(cs.every(c=>S.b[t][c]==="x")){q[3]=2;if(da!==t)K[2]++;intorno(cs,S.l).forEach(c=>{if(S.b[t][c]===".")segna(t,c,"o")});cs.forEach(c=>segna(t,c,"#"));
+   S.a[t]=S.a[t].slice(0,i)+"1"+S.a[t].slice(i+1);if(!S.a[t].includes("0"))S.d[t]=S.r}
+  return}
+ segna(t,c,"o");const k=H.so[t][c];if(k===undefined||rimb)return;
+ delete H.so[t][c];q[5]=k;K[3]++;const z=Z[da]=Z[da]||{};q[6]=1;
+ if(k===0){const l=S.d[da]?[]:ignote(da);if(l.length)return colpo(da,da,caso(l),Z,true);q[6]=0}
+ else if(k===1){const m=mescola(nemici(da)).sort((a,b)=>(b===t)-(a===t)).map(n=>[n,H.nv[n].flatMap((v,i)=>celle(v,T[i][0],S.l)).filter(c=>S.b[n][c]===".")]).find(x=>x[1].length);if(m)S.s[da]=[m[0],caso(m[1])];else q[6]=0}
+ else if(k===2)z.p=1;else if(k===3)z.d=1;else if(k===5)z.c=1;else if(k===6)z.u=1;else if(k===7){if(!S.nb.includes(t))S.nb.push(t)}
+ else q[6]=balena(t)?1:0}
+function balena(t){const T=tipi(S.l),nv=H.nv[t];
+ for(const i of mescola(nv.map((_,i)=>i))){if(celle(nv[i],T[i][0],S.l).some(c=>S.b[t][c]!=="."))continue;const pos=[];
+  for(let c=0;c<S.l*S.l;c++)for(const d of [0,1]){const p=[c,d],cs=celle(p,T[i][0],S.l);if(!cs||String(p)===String(nv[i])||cs.some(c=>S.b[t][c]!=="."))continue;const nn=nv.map((v,j)=>j===i?p:v);if(entra1(nn,i,S.l))pos.push(p)}
+  if(!pos.length)continue;const old=celle(nv[i],T[i][0],S.l);nv[i]=caso(pos);(S.mo[t]=S.mo[t]||{})[i]=nv[i];celle(nv[i],T[i][0],S.l).forEach(c=>delete H.so[t][c]);
+  for(const x in S.s)if(S.s[x][0]===t&&old.includes(S.s[x][1]))delete S.s[x];return true}
+ return false}
+/* i colpi partono insieme: si calcola tutto subito, poi il tabellone li fa vedere uno alla volta e solo alla fine li manda ai telefoni */
+function fuoco(){const Z={},prima=S.b.slice(),neb=S.nb,pz=S.z,fr=[];S.c=[];S.nb=[];S.m=-1;const ord=mescola(tutti());
+ for(let j=0;ord.some(x=>H.t[x][j]);j++)for(const x of ord){const m=H.t[x][j];if(!m)continue;let [t,c]=m;
+  if((pz[x]||{}).d){const X=c%S.l,Y=c/S.l|0;c=caso([[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[X+a,Y+b]).filter(([a,b])=>a>=0&&b>=0&&a<S.l&&b<S.l).map(([a,b])=>b*S.l+a))}
+  const da=S.c.length;colpo(x,t,c,Z);for(let i=da;i<S.c.length;i++)fr.push([i,S.b.slice(),S.a.slice(),S.d.slice()])}
+ S.z=Z;H.t={};for(const x in S.s){const [t,c]=S.s[x];if(S.b[t][c]!==".")delete S.s[x]}
+ const v=vivi();S.r++;
+ if(v.length<2){S.f="fine";S.nb=[];const ul=v.length?v:tutti().filter(x=>S.d[x]===S.r-1),m=Math.max(...ul.map(x=>S.k[x][1]));S.v=ul.filter(x=>S.k[x][1]===m);
+  tutti().forEach(x=>H.nv[x].forEach((n,i)=>celle(n,tipi(S.l)[i][0],S.l).forEach(c=>{if(S.b[x][c]===".")segna(x,c,"s")})))}
+ tieni();proietta(prima,neb,fr)}
+const centri=x=>S.k[x][1]===1?"1 centro":S.k[x][1]+" centri";
+const chi=x=>nI(x),esito=q=>{const [da,t,c,e,i,s,ok]=q,w=nome(c),n=i>=0?tipi(S.l)[i][1]:"";
+ if(s>=0)return `${SOR[s][0]} ${SOR[s][3](chi(da),chi(t),ok)}`;
+ if(da===t)return e===2?`${chi(da)} si affonda da solo ${n}!`:e?`${chi(da)} si colpisce da solo in ${w}!`:`Il rimbalzo in ${w} cade in acqua.`;
+ return `${chi(da)} su ${chi(t)}, ${w}: ${["acqua.","colpito!",`affondato ${n}!`,"lì c'era già un buco."][e]}`};
+let cronaca="";
+function proietta(prima,neb,fr){const f=film={b:prima.map((q,x)=>neb.includes(x)?".".repeat(q.length):q),a:null,d:null,neb,c:null,tab:TAB};
+ TAB=0;let i=0;const passo=Math.max(380,Math.min(750,8000/fr.length));chiudi();
+ // fino al primo colpo le navi sono quelle di prima
+ const a0=S.a.map((a,x)=>[...a].map((q,k)=>S.c.some(z=>z[1]===x&&z[4]===k&&z[3]===2)?"0":q).join(""));f.a=a0;f.d=S.d.map(d=>d===S.r-1?0:d);disegna();
+ const uno=()=>{if(film!==f)return;if(i>=fr.length)return fineFilm(f);
+  const [j,b,a,d]=fr[i],q=S.c[j],t=q[1],pr=i?fr[i-1][1]:prima;f.b[t]=[...b[t]].map((z,c)=>z!==pr[t][c]||c===q[2]?z:f.b[t][c]).join("");f.a=a;f.d=d;f.c=[t,q[2]];i++;
+  cronaca=esito(q);suono(q[5]>=0?"magia":["acqua","botto","giu","tic"][q[3]]);disegna();setTimeout(uno,RIT*(q[5]>=0?2300:q[3]===2?1600:passo))};
+ setTimeout(uno,RIT*700)}
+function fineFilm(f){film=null;TAB=f.tab;const C=S.c,g=C.filter(q=>q[3]===2),n=C.filter(q=>q[3]===1),s=C.filter(q=>q[5]>=0),morti=tutti().filter(x=>S.d[x]===S.r-1);
+ let t=[...g.map(q=>q[0]===q[1]?esito(q):`${chi(q[0])} affonda ${tipi(S.l)[q[4]][1]} di ${chi(q[1])}!`),...s.slice(0,2).map(q=>SOR[q[5]][3](chi(q[0]),chi(q[1]),q[6]))];
+ if(morti.length&&S.f!=="fine")t.push(`${elenco(morti.map(chi))} ${morti.length>1?"restano":"resta"} senza navi, ma dalla scialuppa si spara ancora!`);else if(g.length)t.push(caso(GIU));
+ else if(n.length)t.unshift(`Navi colpite: ${elenco([...new Set(n.map(q=>q[1]))].map(chi))}. ${caso(PUNGE)}`);else if(!s.length)t.push(caso(PESCI));
+ cronaca=t.slice(-3).join(" ");
+ if(S.f==="fine"){cronaca=S.v.length>1?`${elenco(S.v.map(chi))} affondano insieme: pareggio!`:S.d[S.v[0]]?`Tutti a fondo! Per i colpi a segno vince ${chi(S.v[0])}!`:`${chi(S.v[0])} vince la battaglia!`;t=[cronaca];suono("vinto")}
+ salva();disegna();di(t.join(" "));if(S.f==="fine")AZ.conti();else avanti()}
+
+/* ---- pagelle ---- */
+const classifica=()=>tutti().sort((a,b)=>S.v.includes(b)-S.v.includes(a)||(S.d[b]||1e9)-(S.d[a]||1e9)||S.k[b][1]-S.k[a][1]);
+const TIT=["Mozzo di prima classe","Capitano di pedalò","Soffre il mal di mare","Aveva la mappa al contrario","Bagnino della flotta","Cuoco di bordo","Ammiraglio in pensione","Cercava il parcheggio","Marinaio d'acqua dolce","Lupo di vasca da bagno","Ha chiesto indicazioni a un tonno","Timoniere part-time"];
+function titoli(){const o={},cl=classifica(),da=(t,f,min=1)=>{const l=cl.filter(x=>!(x in o)&&f(x)>=min).sort((a,b)=>f(b)-f(a));if(l.length)o[l[0]]=t};
+ S.v.forEach(x=>o[x]=S.v.length>1?"Ammiraglio a metà":"Grande Ammiraglio");if(ids().length>2)da("Primo a fare il bagno",x=>S.d[x]?999-S.d[x]:0);
+ da("Il terrore dei pedalò",x=>S.k[x][2],2);da("Occhio di falco",x=>S.k[x][1]/(S.k[x][0]||1),.35);da("Calamita per siluri",x=>S.k[x][4],8);da("Pescatore di guai",x=>S.k[x][3],2);da("Ha innaffiato il mare",x=>S.k[x][0]-S.k[x][1],12);
+ let j=S.g*5+S.r;cl.forEach(x=>{if(!(x in o))o[x]=TIT[j++%TIT.length]});return o}
+function pagella(x){const [sp,ok,af,so]=S.k[x],p=Math.round(100*ok/(sp||1)),su=[...S.a[x]].filter(q=>q==="0").length,r=[];
+ r.push(["Mira",p>=40?10:p>=30?8:p>=20?6:4,`${ok} a segno su ${sp}. `+(p>=40?"Sospettiamo che tu abbia sbirciato.":p>=30?"Un occhio niente male.":p>=20?"Ogni tanto apri anche l'altro occhio.":"I pesci hanno chiesto i danni.")]);
+ r.push(["Bottino",af>4?10:af>2?9:af?7:4,af>2?`${af} navi affondate: i mari tremano.`:af===2?"Due navi affondate, lavoro pulito.":af?"Una nave affondata, e la racconterai per anni.":"Nemmeno una nave affondata: sei un pacifista."]);
+ r.push(["Flotta",su>2?10:su?8:S.v.includes(x)?7:5,su?`${su===1?"Una nave ancora":su+" navi ancora"} a galla.`:"Tutto a fondo. Però l'acqua era bella."]);
+ if(S.sp)r.push(["Sorprese",so>2?9:so?7:6,so?`${so===1?"Una sorpresa pescata":so+" sorprese pescate"}: il mare ti vuole bene, a modo suo.`:"Nessuna sorpresa: noioso, ma asciutto."]);
+ const m=Math.round(r.reduce((a,q)=>a+q[1],0)/r.length);return{r,m,g:m>=9?"Promozione ad ammiraglio, con cappello.":m>=7?"Buon marinaio: puoi tenere il timone.":m>=6?"Passi, ma con i braccioli.":"Rimandato: si ricomincia dalla vasca da bagno."}}
+const pagellaH=x=>{const p=pagella(x);return`<section class="pagella foglio" aria-label="Pagella"><h2>Pagella di ${esc(chi(x))}</h2><h3>«${titoli()[x]}»</h3><ul>${p.r.map(q=>`<li><div><b>${q[0]}</b><small>${q[2]}</small></div><span class="voto">${q[1]}</span></li>`).join("")}<li><b>Voto finale</b><span class="voto">${p.m}</span></li></ul><p><b>${p.g}</b></p></section>`};
+
+function nuovaPartita(){film=null;S.p={...S.p,...S.w};S.w={};S.g++;S.f="sala";["l","r","b","a","d","c","z","nb","s","mo","m","v","k"].forEach(k=>delete S[k]);H=null;TAB=0;chiudi();salva();disegna()}
+function apriTavolo(v){MODE="host";if(v){S=v.S;H=v.H;opz=v.opz;TAB=0;cronaca=S.f==="fine"?"La battaglia è finita.":"Si riprende da dove eravamo."}else S={code:sigla(6),ts:0,g:1,f:"sala",p:{},w:{},sp:false,col:3,rm:{}};
+ IO=caricaIo("h");collega(tVoci(S.code),ricevi);salva();disegna()}
+
+/* ---- giocatore ---- (anche sul tabellone, se chi lo tiene gioca: lì il messaggio non passa dalla rete) */
+function vecchioNome(){for(const k of ["mercante-nome","tombola-nome"])try{const n=JSON.parse(localStorage.getItem(k));if(n)return n}catch(e){}return""}
+function caricaIo(x=""){const k="io-"+x+(S?S.code:CODE);return Object.assign({k,i:sigla(6),n:store.get("nome")||vecchioNome(),t:0,dentro:false},store.get(k))}
+const salvaIo=()=>{const {k,...x}=IO;store.set(k,x)};
+const invia=o=>{o={...o,i:IO.i,g:S?S.g:0};return MODE==="host"?(ricevi(o),Promise.resolve()):manda(tVoci(CODE),JSON.stringify(o))};
+const spara=o=>invia(o).then(()=>{invioKo=false;rete()},()=>{invioKo=true;rete()});
+let ioT=null;
+const spedisci=()=>spara({k:"j",n:IO.n,t:IO.t});
+function entra(){IO.t=Math.max(Date.now(),IO.t+1);IO.dentro=true;salvaIo();store.set("nome",IO.n);clearTimeout(ioT);ioT=setTimeout(spedisci,MODE==="host"?0:300)}
+const registrato=()=>S&&(S.p[IO.i]||(Array.isArray(S.w)?S.w.includes(IO.i):S.w[IO.i]));
+/* flotta e colpi già mandati restano salvati: chi riapre la pagina li ritrova, e se il tabellone dice che manca proprio lui ripartono */
+const pronto=()=>S.f==="piazza"?!!(IO.nv&&IO.nv[0]===S.g):!!(IO.cl&&IO.cl[0]===S.g&&IO.cl[1]===S.r);
+const rispedisci=()=>S.f==="piazza"?spara({k:"f",v:IO.nv[1]}):spara({k:"c",r:S.r,v:IO.cl[2]});
+setInterval(()=>{if(MODE!=="io"||!IO.dentro||document.hidden)return;if(!registrato())spedisci()},9000);
+setInterval(()=>{if(MODE==="io"&&!document.hidden&&S&&mio()>=0&&["piazza","gioco"].includes(S.f)&&pronto())rispedisci()},45000);
+const miaFlotta=x=>{const nv=(IO.nv&&IO.nv[0]===S.g?IO.nv[1]:[]).slice();Object.entries(S.mo[x]||{}).forEach(([i,p])=>nv[i]=p);return nv};
+let mira=[],bers=-1,cacche=[],turno="",schiera=null;
+/* a ogni turno nuovo si riparte da zero */
+function preparaTurno(){const k=S.g+"/"+S.r,x=mio();if(k===turno)return;turno=k;mira=[];cacche=ef(x).c?Array.from({length:9},(_,i)=>[18+(i%3)*32+rnd(7)-3,18+(i/3|0)*32+rnd(7)-3]):[]}
+setInterval(()=>{if(cacche.length<9&&S&&S.f==="gioco"&&mio()>=0&&ef(mio()).c&&!pronto()&&!document.hidden&&$("#attacco")){cacche.push([15+rnd(70),15+rnd(70)]);disegna()}},2600);
+function arriva(x){if(x.code!==CODE||!x.p||!x.f||S&&x.ts<=S.ts)return;const primo=!S;S=x;
+ if(IO.dentro&&x.rm&&x.rm[IO.i]>=IO.t){IO.dentro=false;salvaIo();avviso("Il tabellone ti ha tolto dal tavolo. Puoi rientrare.")}
+ clearTimeout(arriva.t);arriva.t=setTimeout(novita,primo||!visto?300:40)}
+/* chi riapre la pagina riceve anche i messaggi vecchi: si guarda solo l'ultimo, e si racconta solo quello che succede dopo */
+let visto=null;
+function novita(){const p=visto;visto=S;const x=mio(),pe=p&&p.g===S.g;
+ if(!pe||p.f!==S.f||p.r!==S.r)chiudi();
+ if(x>=0&&inG()){
+  if(S.m===x&&!(pe&&p.m===x&&p.r===S.r)&&["piazza","gioco"].includes(S.f)){if(pronto())rispedisci();else{vibra();avviso("Manchi solo tu!")}}
+  if(pe&&p.f==="gioco"&&S.r!==p.r){const pr=S.c.filter(q=>q[1]===x&&(q[3]===1||q[3]===2));if(pr.length)vibra();
+   if(S.f==="fine"){if(S.v.includes(x)){suono("vinto");finestra(`<div class="emo">🏆</div><h2>${S.v.length>1?"Pareggio!":"Hai vinto!"}</h2><button data-a="chiudi">Vedi la pagella</button>`)}}
+   else if(S.d[x]===S.r-1)finestra(`<div class="emo">🛟</div><h2>Tutto a fondo!</h2><p>Le tue navi sono affondate, ma la vendetta no: dalla scialuppa spari ancora un colpo a turno.</p><button data-a="chiudi">Alla scialuppa</button>`);
+   else{const b=S.c.find(q=>q[0]===x&&q[5]===1&&q[6]);if(b&&S.s[x])finestra(`<div class="emo">🍾</div><h3>Nel messaggio c'è scritto:</h3><h2>${nome(S.s[x][1])}</h2><p>Lì c'è una nave di <b>${esc(chi(S.s[x][0]))}</b>. Te la segno con una stella.</p><button data-a="chiudi">Acqua in bocca</button>`)}}
+  if(pe&&S.f!==p.f)scrollTo(0,0)}
+ disegna()}
+const vibra=()=>navigator.vibrate&&navigator.vibrate([150,80,150]);
+
+/* ============ SUONI E VOCE ============ */
+let ac=null;
+function suono(q){if(MODE==="io"&&q!=="vinto")return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const t0=ac.currentTime,
+ nota=(f,t,d,v,tipo,f2)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f,t0+t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+t+d);g.gain.setValueAtTime(v,t0+t);g.gain.exponentialRampToValueAtTime(.001,t0+t+d);o.connect(g).connect(ac.destination);o.start(t0+t);o.stop(t0+t+d)},
+ soffio=(d,v,fr)=>{const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type="lowpass";f.frequency.value=fr;g.gain.value=v;s.connect(f).connect(g).connect(ac.destination);s.start(t0)};
+ if(q==="tic")nota(880,0,.1,.1,"triangle");else if(q==="acqua")soffio(.35,.25,1500);else if(q==="botto"){soffio(.5,.8,500);nota(120,0,.35,.4,"triangle",45)}
+ else if(q==="giu"){soffio(.9,.9,420);nota(420,.15,1.1,.18,"sine",60)}else if(q==="magia")[660,880,740,990].forEach((f,i)=>nota(f,i*.09,.2,.12,"sine"));
+ else [523,659,784,1047].forEach((f,i)=>nota(f,i*.13,i===3?.8:.25,.16,"triangle"))}catch(e){}}
+function parla(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";
+ const it=speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang)),l=it.filter(v=>!/Eddy|Flo|Grand|Reed|Rocko|Sandy|Shelley/.test(v.name)),v=l[0]||it[0];if(v)u.voice=v;u.rate=1.02;speechSynthesis.speak(u)}
+const di=t=>{if(MODE==="host"&&opz.voce)parla(t)};
+let wl=null;const sveglio=()=>{if(MODE&&!document.hidden&&(!wl||wl.released)&&navigator.wakeLock)navigator.wakeLock.request("screen").then(x=>wl=x).catch(()=>{})};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){sveglio();if(ch)ch.rifai(true)}});
+
+/* ============ SCHERMATE ============ */
+function rete(){const n=$("#net");let t="";
+ if(invioKo)t=MODE==="host"?"I telefoni non ricevono il gioco. Controlla la connessione.":"Il messaggio non è partito. Controlla la connessione: riprovo da solo.";
+ else if(ch&&!ch.vivo()&&Date.now()-natoCh>12000)t=MODE==="host"?"Non ricevo i telefoni. Controlla la connessione.":"Non ricevo il tabellone. Controlla la connessione.";
+ else if(MODE==="io"&&!S&&Date.now()-natoCh>12000)t="Non trovo questo tavolo. Il tabellone è aperto?";
+ n.textContent=t;n.hidden=!t}
+let avT=null;function avviso(t){const m=$("#msg");m.textContent=t;m.hidden=false;clearTimeout(avT);avT=setTimeout(()=>m.hidden=true,4000)}
+const finestra=h=>{$("#ov").innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div>${h}</div></div>`;const b=$("#ov button");b&&b.focus({preventScroll:true})};
+const chiudi=()=>$("#ov").innerHTML="";
+
+/* il disegno di un mare. o: nv flotta da mostrare, no nave fuori posto, mira caselle, st stella, nu ultimo colpo, tocca, neb nebbia, eti etichetta */
+const O=.92;
+function nave([c,d],n,l,no,dx=0,dy=0){const x=O+c%l+dx,y=O+(c/l|0)+dy,L=n-.16;
+ return`<g transform="translate(${x+.5} ${y+.5}) rotate(${d?90:0}) translate(-.42 0)"><path class="n${no?" no":""}" d="M0 -.27Q-.03 0 .06 .3H${L-.42}Q${L-.1} .24 ${L} -.27L${L-.5} -.2H.4Z"/><g>${Array.from({length:n-1},(_,i)=>`<circle cx="${i+.42}" cy=".06" r=".09"/>`).join("")}</g></g>`}
+function mare(l,b,o={}){const W=l+O+.08,P=c=>[O+c%l,O+(c/l|0)];let g="",h="";for(let i=1;i<l;i++)g+=`M${O+i} ${O}v${l}M${O} ${O+i}h${l}`;for(let i=0;i<l;i++)h+=`<text x="${O+i+.5}" y=".68">${AL0[i]}</text><text x=".44" y="${O+i+.74}">${i+1}</text>`;
+ let m="";const nv=(o.nv||[]).map((v,i)=>v?nave(v,tipi(l)[i][0],l,o.no===i):"").join("");
+ [...b].forEach((q,c)=>{const [x,y]=P(c),bo=o.nu===c?'class="botto"':"",gi=(c*37%17)-8;
+  if(q==="o")m+=`<g ${bo}><circle class="o" cx="${x+.5}" cy="${y+.5}" r=".12"/></g>`;
+  else if(q==="s"&&!o.nv)m+=`<rect class="s" x="${x+.05}" y="${y+.05}" width=".9" height=".9"/>`;
+  else if(q==="x"||q==="#")m+=`${q==="#"?`<rect class="a" x="${x}" y="${y}" width="1" height="1"/>`:""}<g ${bo}><path class="x" transform="rotate(${gi} ${x+.5} ${y+.5})" d="M${x+.22} ${y+.24}Q${x+.55} ${y+.45} ${x+.8} ${y+.78}M${x+.78} ${y+.2}Q${x+.5} ${y+.5} ${x+.2} ${y+.8}"/></g>`});
+ if(o.st>=0){const [x,y]=P(o.st);m+=`<text x="${x+.5}" y="${y+.8}" style="font-size:.95px;fill:var(--matita)">★</text>`}
+ (o.mira||[]).forEach(c=>{const [x,y]=P(c);m+=`<circle class="mi" cx="${x+.5}" cy="${y+.5}" r=".42"/><path d="M${x+.5} ${y+.18}v.64M${x+.18} ${y+.5}h.64"/>`});
+ if(o.nu>=0){const [x,y]=P(o.nu);m+=`<circle class="nu botto" cx="${x+.5}" cy="${y+.5}" r=".62"/>`}
+ let t="";if(o.tocca)for(let c=0;c<l*l;c++)if(o.neb||b[c]==="."){const [x,y]=P(c);t+=`<rect class="t" data-c="${c}" role="button" tabindex="0" aria-label="${nome(c,l)}" x="${x}" y="${y}" width="1" height="1"/>`}
+ return`<svg class="mare" viewBox="0 0 ${W} ${W}" ${o.tocca?"":'role="img"'} aria-label="${esc(o.eti||"Mare")}"><rect class="${o.neb?"neb":"f"}" x="${O}" y="${O}" width="${l}" height="${l}"/>${o.neb?`<text x="${O+l/2}" y="${O+l/2+.9}" style="font-size:2.6px;opacity:.55">🌫️</text>`:""}<path class="q" d="${g}"/>${h}${nv}${m}<rect class="b" x="${O}" y="${O}" width="${l}" height="${l}"/>${t}</svg>`}
+
+const regole=()=>`<div class="reg"><p><b>1. Le navi.</b> Ognuno schiera la sua flotta sul telefono. Le navi non si toccano, nemmeno in diagonale. In due il mare è 10 per 10 con cinque navi, in più giocatori è 8 per 8 con quattro.</p><p><b>2. I colpi.</b> Si spara tutti insieme: scegli le caselle, anche in mari diversi, e tocca «Fuoco!». Quando hanno sparato tutti, il tabellone fa vedere come è andata.</p><p><b>3. I segni.</b> Un puntino è acqua, una croce rossa è una nave colpita. Quando una nave affonda, intorno si segna l'acqua da sola.</p><p><b>4. La scialuppa.</b> Se siete in tre o più, chi resta senza navi spara ancora un colpo a turno.</p><p><b>5. Chi vince.</b> L'ultimo che resta a galla. Se affondano tutti insieme, conta chi ha fatto più centri.</p></div>`;
+const dispH=()=>`<div class="reg"><p>In ogni mare, nell'acqua, sono nascoste delle sorprese. Capitano a chi ci spara sopra:</p>${SOR.map(q=>`<p><b>${q[0]} ${q[1]}.</b> ${q[2]}</p>`).join("")}</div>`;
+const LINK=c=>location.href.split("#")[0]+"#"+c;
+
+function vHome(){const v=store.get("tavolo"),ok=v&&v.S&&Date.now()-v.S.ts<432e5;
+ const d=[...".".repeat(64)];[9,20,38,51,54].forEach(c=>d[c]="o");[26,27].forEach(c=>d[c]="x");
+ app.innerHTML=`<div class="home"><h1>Battaglia navale</h1><div class="disegno" aria-hidden="true">${mare(8,d.join(""),{nv:[[26,0],[7,1],[41,0],[61,0]]}).replace(/viewBox="[^"]*"/,'viewBox="0 0 9 6"')}</div>
+ <p>La TV, un computer o un telefono fa da tabellone. Gli altri inquadrano il codice e giocano dal telefono, da 2 a ${MAXG}.</p>
+ ${ok?`<button class="big" data-a="riprendi">Riprendi il tavolo ${v.S.code}</button><button class="g" data-a="apri">Prepara un tavolo nuovo</button>`:`<button class="big" data-a="apri">Prepara il tavolo</button>`}
+ <form class="cod"><input type="text" name="c" aria-label="Codice del tavolo" placeholder="Codice tavolo" maxlength="6" autocomplete="off" autocapitalize="characters" required><button class="g">Entra</button></form><details><summary>Come si gioca</summary>${regole()}</details></div>`}
+const edH=()=>`<div class="due" role="group" aria-label="Edizione">${[[0,"Classica"],[1,"Dispettosa"]].map(([v,t])=>`<button data-sp="${v}" aria-pressed="${+S.sp===v}">${t}</button>`).join("")}</div>`;
+function vSala(){const l=Object.entries(S.p),io=S.p[IO.i];
+ if(!$(".sala")){app.innerHTML=`<div class="sala"><h1>Inquadrate il codice per salire a bordo</h1>
+  <div class="col"><div class="qr"></div><div><span class="dim">Codice del tavolo</span><div class="codice">${S.code}</div></div><button class="g" data-a="manda">Manda il link</button></div>
+  <div class="col"><h2 id="qn"></h2><ul class="gioc"></ul><div id="mio"></div>
+  <div class="foglio col"><div id="ed">${edH()}</div><details><summary>Cosa cambia nella dispettosa</summary>${dispH()}</details>
+  <label class="r">Colpi a testa ogni turno<select id="oc">${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select></label>
+  <label class="r">Voce del tabellone<input type="checkbox" id="ov2"></label><details><summary>Come si gioca</summary>${regole()}</details></div></div></div>
+  <div class="barra"><button class="big" data-a="inizia"></button></div>`;
+  const q=$(".qr"),u=LINK(S.code);try{new QRCode(q,{text:u,width:480,height:480,correctLevel:QRCode.CorrectLevel.M});q.removeAttribute("title")}catch(e){q.textContent=u}
+  $("#oc").value=S.col;$("#ov2").checked=opz.voce}
+ $("#qn").textContent=l.length?`${l.length} ${l.length>1?"giocatori":"giocatore"}`:"Ancora nessuno";
+ $(".gioc").innerHTML=l.map(([i,x])=>`<li>${esc(x[0])}<button data-via="${i}" aria-label="Togli ${esc(x[0])}">×</button></li>`).join("");
+ const m=$("#mio");if(m.dataset.s!==(io?"si":"no")){m.dataset.s=io?"si":"no";m.innerHTML=io?`<p class="dim">Giochi anche tu da questo schermo: le tue navi si vedranno qui, quindi va bene su un telefono, non sulla TV.</p>`:`<form class="row"><input type="text" name="n" aria-label="Il tuo nome" placeholder="Il tuo nome" maxlength="14" value="${esc(IO.n)}" autocomplete="off" required style="flex:1 1 150px;width:auto"><button class="g">Gioco anch'io da qui</button></form>`}
+ const b=$("[data-a=inizia]");b.disabled=l.length<2;b.textContent=l.length<2?"Servono almeno 2 giocatori":"Si salpa!"}
+
+const bVista=()=>mio()>=0&&!film?`<button class="g" data-a="vista">${TAB?"Tabellone":"Le mie navi"}</button>`:"";
+function vTav(){const f=film||S,N=ids().length,man=film?[]:mancano(),neb=film?film.neb:S.nb,k={2:2,3:3,4:4,5:3,6:3}[N]||4;
+ const st=x=>f.d[x]?["","affondato"]:S.v.includes(x)&&!film?["ok","vince!"]:film||S.f==="fine"?["",""]:man.includes(x)?["",S.f==="piazza"?"schiera…":"prende la mira…"]:["ok",S.f==="piazza"?"pronti":"ha sparato"];
+ app.innerHTML=`<div class="tav"><ul class="mari ${N===3||N===4?"fila":""}" style="--k:${k}">${tutti().map(x=>{const [c,t]=st(x);return`<li class="${f.d[x]?"giu":""}"><h2><span>${esc(chi(x))}</span><small class="${c}">${t}</small></h2><div class="navi" role="img" aria-label="Navi a galla: ${[...f.a[x]].filter(q=>q==="0").length}">${tipi(S.l).map((q,i)=>`<i class="${f.a[x][i]==="1"?"k":""}" style="--n:${q[0]}"></i>`).join("")}</div>${mare(S.l,neb.includes(x)&&!film?".".repeat(S.l*S.l):f.b[x],{neb:neb.includes(x),nu:film&&film.c&&film.c[0]===x?film.c[1]:-1,eti:"Mare di "+chi(x)})}</li>`}).join("")}</ul>
+ <div class="pie"><div id="cro">${esc(cronaca)}</div><div class="row">${film?"":S.f==="fine"?`<button class="big" data-a="nuova">Nuova partita</button><button class="g" data-a="conti">Classifica</button>`:man.length<N&&man.length?`<button class="g" data-a="salta">Non aspettare ${man.length===1?esc(chi(man[0])):"più"}</button>`:""}${bVista()}<button class="g" data-a="menu" aria-label="Opzioni">⚙︎</button></div></div></div>`}
+
+/* schierare: si trascina per spostare, si tocca per girare */
+function vPiazza(){const x=mio(),fatto=MODE==="host"?!!H.nv[x]:pronto(),l=S.l;if(!schiera||schiera.g!==S.g)schiera={g:S.g,nv:flottaCaso(l),d:null};if(schiera.d)return;
+ const nv=fatto?(MODE==="host"?H.nv[x]:miaFlotta(x)):schiera.nv;
+ app.innerHTML=`<div class="pg col"><div class="testa"><b>${esc(chi(x))}</b></div><h1 style="font-size:36px">${fatto?"Flotta in posizione!":"Schiera le tue navi"}</h1><p>${fatto?"Aspettiamo gli altri ammiragli.":"Trascina una nave per spostarla, toccala per girarla."}</p>
+ <div class="tela" id="${fatto?"":"schiera"}">${mare(l,".".repeat(l*l),{nv,eti:"La tua flotta"})}</div>${fatto?"":'<button class="g" data-a="mescola">Mescola le navi</button>'}
+ <details><summary>Come si gioca</summary>${regole()}${S.sp?dispH():""}</details></div><div class="barra">${fatto?"":'<button class="big" data-a="pronti">Pronti!</button>'}${MODE==="host"?bVista():""}</div>`}
+const ridis=()=>{const s=schiera,d=s.d,nv=s.nv.map((v,i)=>d&&d.i===i?d.p:v);$("#schiera").innerHTML=mare(S.l,".".repeat(S.l*S.l),{nv,no:d&&!entra1(nv,d.i,S.l)?d.i:-1,eti:"La tua flotta"})};
+const dove=e=>{const r=$("#schiera").getBoundingClientRect(),k=(S.l+O+.08)/r.width;return[(e.clientX-r.left)*k-O,(e.clientY-r.top)*k-O]};
+document.addEventListener("pointerdown",e=>{const w=e.target.closest("#schiera");if(!w||schiera.d)return;const [X,Y]=dove(e),l=S.l;let bi=-1,bd=.9;
+ schiera.nv.forEach((v,i)=>celle(v,tipi(l)[i][0],l).forEach(c=>{const d=Math.hypot(X-c%l-.5,Y-(c/l|0)-.5);if(d<bd){bd=d;bi=i}}));if(bi<0)return;
+ e.preventDefault();w.setPointerCapture(e.pointerId);const v=schiera.nv[bi];schiera.d={i:bi,p:v,x:X,y:Y,ox:X-v[0]%l,oy:Y-(v[0]/l|0),m:false,id:e.pointerId}});
+document.addEventListener("pointermove",e=>{const d=schiera&&schiera.d;if(!d||d.id!==e.pointerId||!$("#schiera"))return;const [X,Y]=dove(e),l=S.l,n=tipi(l)[d.i][0],v=schiera.nv[d.i];if(!d.m&&Math.hypot(X-d.x,Y-d.y)<.4)return;d.m=true;
+ const lim=(a,M)=>Math.max(0,Math.min(M,Math.round(a))),p=[lim(Y-d.oy,v[1]?l-n:l-1)*l+lim(X-d.ox,v[1]?l-1:l-n),v[1]];if(p[0]!==d.p[0]){d.p=p;ridis()}});
+function molla(e){const s=schiera,d=s&&s.d;if(!d||d.id!==e.pointerId)return;s.d=null;if(!$("#schiera")||S.f!=="piazza")return disegna();
+ if(e.type==="pointercancel")return disegna();
+ if(d.m){const nv=s.nv.map((v,i)=>i===d.i?d.p:v);if(entra1(nv,d.i,S.l))s.nv=nv;else avviso("Lì non ci sta: le navi non si toccano.")}
+ else{const l=S.l,n=tipi(l)[d.i][0],[c,o]=s.nv[d.i],k=Math.max(0,Math.min(n-1,Math.floor(o?d.oy:d.ox))),q=c+k*(o?l:1),px=q%l,py=q/l|0,D=1-o;let ok=null;
+  // gira intorno alla casella toccata; se non ci sta, cerca il posto più vicino
+  const pos=[];for(let y=0;y<l;y++)for(let x=0;x<l;x++)pos.push([Math.abs(x-(D?px:px-k))+Math.abs(y-(D?py-k:py)),y*l+x]);pos.sort((a,b)=>a[0]-b[0]);
+  for(const [di,c] of pos){if(di>3)break;const nv=s.nv.map((v,i)=>i===d.i?[c,D]:v);if(entra1(nv,d.i,l)){ok=nv;break}}
+  if(ok)s.nv=ok;else avviso("Qui non riesce a girare: spostala prima.")}
+ disegna()}
+document.addEventListener("pointerup",molla);document.addEventListener("pointercancel",molla);
+
+/* prendere la mira */
+const conto=(n,s,p)=>n===1?"un "+s:n+" "+p;
+function riassunto(x){const C=S.c,m=C.filter(q=>q[0]===x&&q[1]!==x),a=m.filter(q=>q[3]===2).length,h=m.filter(q=>q[3]===1).length,su=C.filter(q=>q[1]===x&&(q[3]===1||q[3]===2)),o=[];
+ if(!C.length)return S.d[x]?"":"Tocca le caselle dove vuoi sparare.";
+ if(m.length)o.push(a?`Hai affondato ${elenco(m.filter(q=>q[3]===2).map(q=>`${tipi(S.l)[q[4]][1]} di ${chi(q[1])}`))}!`:h?`${h===1?"Un colpo":h+" colpi"} a segno!`:"Tutta acqua.");
+ if(su.length)o.push(su.some(q=>q[3]===2)?`Ti hanno affondato ${elenco(su.filter(q=>q[3]===2).map(q=>tipi(S.l)[q[4]][1]))}!`:`Ti hanno colpito ${su.length===1?"una volta":su.length+" volte"}.`);
+ return o.join(" ")}
+const EFF={p:"🐙 Il polpo è attaccato ai cannoni: hai un colpo solo.",d:"🧜 La sirena ti ha incantato: i tuoi colpi finiranno una casella più in là.",c:"💩 I gabbiani! Togli la cacca col dito, ma torna.",u:"🛢️ Barile di polvere: due colpi in più!"};
+function vGioco(){const x=mio(),l=S.l,fine=S.f==="fine",host=MODE==="host",sp=!fine&&(host?!!H.t[x]:pronto()),nv=host?H.nv[x]:miaFlotta(x);preparaTurno();let h="",barra="";
+ const righe=S.c.filter(q=>q[0]===x||q[1]===x&&q[3]!==0).map(q=>`<li><span>${q[1]===x?(q[0]===x?"Rimbalzo su di te":`${esc(chi(q[0]))} su di te`):"Tu su "+esc(chi(q[1]))}, ${nome(q[2])}</span><b class="${q[3]===1||q[3]===2?"si":""}">${q[5]>=0?SOR[q[5]][0]+" "+SOR[q[5]][1]:["acqua","colpito","affondato","già sparato"][q[3]]}</b></li>`).join("");
+ if(fine)h=pagellaH(x)+`<h2>Classifica</h2><ul class="lista">${classifica().map((q,i)=>`<li><span>${i+1}. ${esc(chi(q))}</span><b>${centri(q)}</b></li>`).join("")}</ul>`;
+ else{const ne=nemici(x),n=quanti(x);if(!ne.includes(bers))bers=ne[0];const neb=S.nb.includes(bers),mm=sp&&!host?IO.cl[2]:sp?H.t[x]:mira,st=S.s[x];
+  h=`<p class="boll">${esc(riassunto(x))}</p>${Object.keys(ef(x)).map(k=>`<p class="effetto">${S.d[x]&&k==="p"?"🐙 Il polpo abbraccia la scialuppa. Tutto qui.":EFF[k]}</p>`).join("")}${neb?`<p class="effetto">🌫️ Nebbia sul mare di ${esc(chi(bers))}: ti ricordi dove avevate già sparato?</p>`:""}
+  ${ne.length>1?`<div class="nemici" role="group" aria-label="A chi spari">${ne.map(t=>{const k=mm.filter(q=>q[0]===t).length;return`<button data-t="${t}" aria-pressed="${t===bers}">${esc(chi(t))}${k?`<small>${k}</small>`:""}</button>`}).join("")}</div>`:`<h2>Il mare di ${esc(chi(bers))}</h2>`}
+  <div class="tela" id="attacco">${mare(l,neb?".".repeat(l*l):S.b[bers],{neb,tocca:!sp,mira:mm.filter(q=>q[0]===bers).map(q=>q[1]),st:st&&st[0]===bers?st[1]:-1,eti:"Mare di "+chi(bers)})}${sp?"":cacche.map(([a,b],i)=>`<button class="cacca" data-k="${i}" style="left:${a}%;top:${b}%" aria-label="Togli la cacca">💩</button>`).join("")}</div>
+  <div class="navi" style="justify-content:flex-start" role="img" aria-label="Navi nemiche">${tipi(l).map((q,i)=>`<i class="${S.a[bers][i]==="1"?"k":""}" style="--n:${q[0]}"></i>`).join("")}</div>`;
+  barra=sp?`<p style="margin:auto"><b>Colpi partiti!</b> Aspettiamo gli altri.</p>`:`<button class="big" data-a="fuoco" ${mira.length===n?"":"disabled"}>${mira.length===n?"Fuoco!":`Scegli ancora ${colpi(n-mira.length)}`}</button>`}
+ h+=`<h2>${S.d[x]?"La tua flotta, in fondo al mare":"La tua flotta"}</h2><div class="tela mio">${mare(l,S.b[x],{nv,eti:"La tua flotta"})}</div>${righe?`<details ${fine?"":"open"}><summary>Ultimo turno</summary><ul class="lista">${righe}</ul></details>`:""}`;
+ app.innerHTML=`<div class="pg col"><div class="testa"><b>${esc(chi(x))}</b><span class="dim">${fine?"Fine della battaglia":"Turno "+S.r}</span></div>${h}<details><summary>Come si gioca</summary>${regole()}${S.sp?dispH():""}</details></div>${barra||host?`<div class="barra">${barra}${host?bVista():""}</div>`:""}`}
+function vEntra(){app.innerHTML=`<form class="home"><h1>Battaglia navale</h1><label class="col" style="gap:8px">Come ti chiami?<input type="text" name="n" maxlength="14" value="${esc(IO.n)}" autocomplete="off" required></label><button class="big">Sali a bordo</button><details><summary>Come si gioca</summary>${regole()}</details></form>`}
+function vAttesa(){const w=S&&inG();app.innerHTML=`<div class="pg col" style="padding-top:26px"><h1 style="font-size:40px">${w?registrato()?"Sali a bordo alla prossima":"Battaglia in corso":registrato()?`Ci sei, ${esc(IO.n)}!`:"Ti sto segnando…"}</h1><p class="dim">${w?"Questa è già cominciata. Resta qui: alla prossima giochi anche tu.":registrato()?"Si salpa quando ci sono tutti. Intanto, ecco le regole.":"Aspetto la conferma del tabellone."}</p><div class="foglio">${regole()}</div>${S&&S.sp?`<h2>Edizione dispettosa</h2><div class="foglio">${dispH()}</div>`:""}</div>`}
+
+let vista="";
+function disegna(){if(!MODE)return;let v;const g=S&&S.f==="piazza"?"piazza":"gioco";if(MODE==="host")v=S.f==="sala"?"sala":!film&&TAB&&mio()>=0?g:"tav";else v=!IO.dentro?"entra":S&&inG()&&mio()>=0?g:"attesa";
+ if(v==="entra"&&vista==="entra")return rete();
+ const cambia=v!==vista,y=scrollY,nx=$(".nemici"),sx=nx?nx.scrollLeft:0,ap=[...document.querySelectorAll("#app details")].map(d=>[d.firstChild.textContent,d.open]);if(cambia){vista=v;app.innerHTML=""}
+ ({sala:vSala,tav:vTav,piazza:vPiazza,gioco:vGioco,entra:vEntra,attesa:vAttesa})[v]();
+ if(cambia)scrollTo(0,0);else{if(v!=="sala")document.querySelectorAll("#app details").forEach(d=>{const q=ap.find(a=>a[0]===d.firstChild.textContent);if(q)d.open=q[1]});scrollTo(0,y);if($(".nemici"))$(".nemici").scrollLeft=sx}rete()}
+
+/* ============ TOCCHI ============ */
+const AZ={
+ apri(){const v=store.get("tavolo");if(v&&v.S&&["piazza","gioco"].includes(v.S.f)&&!confirm("La partita in corso va persa. Preparo un tavolo nuovo?"))return;apriTavolo()},
+ riprendi(){apriTavolo(store.get("tavolo"))},
+ async manda(){const url=LINK(S.code);if(navigator.share)try{return await navigator.share({title:"Battaglia navale",text:"Ti sfido a battaglia navale!",url})}catch(e){if(e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(url);avviso("Link copiato")}catch(e){prompt("Copia il link:",url)}},
+ inizia(){if(ids().length>1)comincia()},salta(){if(!film)nonAspettare()},
+ mescola(){schiera.nv=flottaCaso(S.l);ridis()},
+ pronti(){if(!valida(schiera.nv,S.l))return;IO.nv=[S.g,schiera.nv.map(v=>v.slice())];salvaIo();spara({k:"f",v:IO.nv[1]});disegna()},
+ fuoco(){if(mira.length!==quanti(mio()))return;IO.cl=[S.g,S.r,mira.slice()];salvaIo();spara({k:"c",r:S.r,v:IO.cl[2]});if(MODE==="io")disegna()},
+ chiudi(){chiudi();disegna()},
+ conti(){const t=titoli();finestra(`<h2>${S.v.length>1?"Pareggio!":"Vince "+esc(chi(S.v[0]))+"!"}</h2><ul class="classe ${ids().length>5?"tanti":""}">${classifica().map((x,i)=>`<li><span class="n">${i+1}</span><div><b>${esc(chi(x))}</b><small>${t[x]}</small></div><b>${centri(x)}</b></li>`).join("")}</ul><p>Ognuno trova la sua pagella sul telefono.</p><div class="row"><button data-a="chiudi">Guarda i mari</button><button class="g" data-a="nuova">Nuova partita</button></div>`)},
+ nuova(){nuovaPartita()},vista(){TAB=1-TAB;disegna();scrollTo(0,0)},
+ menu(){finestra(`<h3>Tavolo ${S.code}</h3><label class="r">Voce del tabellone<input type="checkbox" id="ov2" ${opz.voce?"checked":""}></label><button data-a="chiudi">Torna al gioco</button><button class="g" data-a="ricomincia">Ricomincia da capo</button>`)},
+ ricomincia(){if(confirm("Annullo questa partita e torno alla sala d'attesa?"))nuovaPartita()}};
+function punta(c){const i=mira.findIndex(q=>q[0]===bers&&q[1]===c),n=quanti(mio());if(i>=0)mira.splice(i,1);else{if(mira.length>=n){if(n>1)return avviso(`Hai ${colpi(n)}: togline uno per spostarlo.`);mira=[]}mira.push([bers,c])}disegna()}
+document.addEventListener("click",e=>{sveglio();const c=e.target.closest("[data-c]");if(c)return punta(+c.dataset.c);const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+ if(d.a)AZ[d.a]();
+ else if(d.t){bers=+d.t;disegna()}
+ else if(d.k){cacche.splice(+d.k,1);disegna()}
+ else if(d.sp){S.sp=d.sp==="1";$("#ed").innerHTML=edH();salva()}
+ else if(d.via){S.rm[d.via]=S.p[d.via][1];if(d.via===IO.i)IO.dentro=false;delete S.p[d.via];salva();disegna()}});
+document.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest("[data-c]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const k=c.dataset.c;punta(+k);const n=$(`[data-c="${k}"]`);if(n)n.focus()}});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.id==="oc"){S.col=+t.value;salva()}
+ else if(t.id==="ov2"){opz.voce=t.checked;if(t.checked)parla("Ammiraglio a rapporto!");else if(window.speechSynthesis)speechSynthesis.cancel();tieni()}});
+document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;if(f.classList.contains("cod")){location.hash=f.c.value.trim().toUpperCase();return}
+ const n=f.n.value.trim();if(!n)return;IO.n=n;entra();disegna()});
+addEventListener("hashchange",()=>location.reload());
+
+/* ============ AVVIO ============ */
+const CODE=decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+if(CODE.length===6){MODE="io";IO=caricaIo();collega(tStato(CODE),arriva);disegna();if(IO.dentro)setTimeout(()=>{if(!registrato())spedisci()},4000)}
+else vHome();
+</script>
+</body>
+</html>
